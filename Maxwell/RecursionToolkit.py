@@ -35,23 +35,16 @@ num2 = 1
 newnum = 0
 count = 0
 
-def fib_recursion(n): # current focus
-    if count == 0:
-        num1 = 0
-        num2 = 1
-    newnum = num1 + num2
-    num1 = num2
-    num2 = newnum
- 
-    recursionfib.insert(count, newnum)
-
-    count += 1
-    n -= 1
+def fib_recursion(base, prev, n): # current focus
+    if n == 1 and base == 1 and prev == 0:
+        return 0
+    elif n == 2 and base == 1 and prev == 0:
+            return 1
 
     if n == 0:
-        return
+        return base
     else:
-        fib_recursion(n)
+        return fib_recursion(base + prev, base, n-1) # currently 2 values ahead
 
 def fib_iterative(n):
     fibonacci = []
@@ -81,6 +74,5 @@ print(palAns)
 fib_iterative(15)
 
 print(" ")
-fib_recursion(15)
+recursionfib = fib_recursion(1, 0, 15)
 print(recursionfib)
-
